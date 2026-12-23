@@ -40,7 +40,7 @@ Some guidelines that are generic to all languages are noted in this chapter. Lan
 - [Coding Guidelines - Bash](BASH.md)
 - [Coding Guidelines - Docker](DOCKER.md)
 - [Coding Guidelines - Golang](GO.md)
-- [Coding Guidelines - Terraform](TERRAFORM.md)
+- [Coding Guidelines - OpenTofu](OPENTOFU.md)
 
 > [!IMPORTANT]
 > Keep in mind that most of the time is spent **reading** code (not writing), yours or from someone else. Hence try to make life easier for the one **reading** and trying to understand your code.

@@ -15,8 +15,8 @@ Each service or productive piece of software should be automatically tested, bef
 
 ## Guidelines
 
-- Each Codebuild project is managed via terraform in a dedicated repository
-- `buildspec.yml` file is located within the terraform module of the Codebuild project which is in a private repository. This ensure security where a non authorized person cannot see and edit the buildspec and trigger a build on a public repository.
+- Each Codebuild project is managed via OpenTofu in a dedicated repository
+- `buildspec.yml` file is located within the OpenTofu module of the Codebuild project which is in a private repository. This ensure security where a non authorized person cannot see and edit the buildspec and trigger a build on a public repository.
 - Don't use secrets/password inside the buildspec but use AWS SSM [AWS System Manager (SSM)](https://docs.aws.amazon.com/systems-manager/index.html)
 - Use build badge in the software github repository see [Build Badge](#build-badge)
 

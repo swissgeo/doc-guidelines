@@ -399,7 +399,7 @@ This ensures that a commit has a proper author and that the default behavior for
 
 - Each github repo MUST BE configured to enforce PR review.
 - Each github repo MUST DISALLOW the PR Merge if the PR is **not up to date**.
-- Each github repo configuration MUST BE managed by Terraform, see [swissgeo/infra-terraform](https://github.com/swissgeo/infra-terraform)
+- Each github repo configuration MUST BE managed by OpenTofu, see [swissgeo/infra-terraform](https://github.com/swissgeo/infra-terraform)
 
 ## References
 

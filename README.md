@@ -13,7 +13,7 @@ SWISSGEO general and coding guidelines.
    6. [Python](PYTHON.md)
    7. [Python packaging](PYTHON_PACKAGE.md)
    8. [FastAPI](FASTAPI.md)
-   9. [Terraform](TERRAFORM.md)
+   9. [OpenTofu](OPENTOFU.md)
 2. [Github guidelines](GITHUB.md)
    1. [Repository naming convention](GITHUB_NAMES.md)
    2. [Git cheat sheet](GIT_CHEAT_SHEET.md)

@@ -6,6 +6,7 @@ Definition of the swisstopo `git` workflow used in github repositories in order 
 - [Branch Model](#branch-model)
   - [Personal branches naming convention](#personal-branches-naming-convention)
 - [Long term development: `develop-DESCRIPTION`](#long-term-development-develop-description)
+- [Git Commit Messages](#git-commit-messages)
 - [Pull Request Rules](#pull-request-rules)
   - [PR for Request For Comment (RFC)](#pr-for-request-for-comment-rfc)
   - [PR Work in Progress](#pr-work-in-progress)
@@ -76,7 +77,6 @@ The naming convention below is used by a GitHub Action to automate PR labeling.
 > [!NOTE]
 > - **Prefix in branch names are important in order to set the correct PR label for release note categorization!**
 > - **JIRA issue ID in branch is important in order to link the branch to the JIRA ticket !**
-> - **Git commit should also have the JIRA issue ID in the title for the linking !**
 
 ## Long term development: `develop-DESCRIPTION`
 
@@ -105,62 +105,95 @@ This branch must then follow these rules:
 - `develop-DESCRIPTION` branch needs to be regularly updated from its upstream branch; create a PR to merge `develop` into `develop-DESCRIPTION`
 - Once `develop-DESCRIPTION` has reached a fully working production state, it can be merged back into its upstream branch; create a PR to merge `develop-DESCRIPTION` into `develop` and once merged delete `develop-DESCRIPTION`
 
-## Pull Request Rules
+## Git Commit Messages
 
-- Pull requests should only be created if the changes in the `feature|bugfix|hotfix` branch are **ready** to be discussed/reviewed/merged.
-  - Exception to the rule above are:
-    - PRs for RFC (see [PR for Request For Comment (RFC)](#pr-for-request-for-comment-rfc))
-    - WIP PRs, those MUST be created as draft PRs
-- A PR should be of **production** quality
-- By default, the PR title and every commit title MUST reference the related JIRA ticket using the following format:
+A well-crafted Git commit message communicates context about a change to fellow developers and to your future self.
+A diff will tell you what changed, but only the commit message can properly tell you why.
+A good commit message saves you from having to re-establish context of a piece of code over and over again.
 
-  ```text
-  <JIRA-ISSUE-ID>: <SUMMARY>
-  ```
+More in detail, this is how we expect a helpful commit message to look like:
 
-  For example: `PB-9999: Added dataset validation`.
-- As an exception, small changes that are not tracked by JIRA MAY use the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) format for both PR and commit titles:
+- Subject line
+    - Subject: Use imperative mood, start with a capital letter, omit trailing punctuation (not enforced).
 
-  ```text
-  <type>(<optional-scope>): <summary>
-  ```
+      ```txt
+      ✅️ GPS-1234: Add feature XY
+      ✅️ GPS-4567: Remove import
+      ❌️ GPS-1234: Added feature XY
+      ❌️ GPS-4567: Remove import.
+      ❌️ GPS-4567: remove import
+      ```
+     
+    - So in general, every commit should link to a Jira issue in a prefix:
+      
+      ```txt
+      ✅️ GPS-1234: Add feature XY
+      ✅️ GPS-4567: Remove component X (wip)
+      ```
+    
+    - For exceptional cases, like a minor technical maintenance or an update in the docs, you may resort to the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) format:
+      
+      ```txt
+      ✅️ chore: Bump lib from 1.0 to 2.0    
+      ✅️ chore(deps): Bump lib from 1.0 to 2.0
+      ```
 
-  The supported types are `fix`, `chore`, `feat`, `docs`, and `revert`. Extensive work MUST be tracked by JIRA and use the default `<JIRA-ISSUE-ID>: <SUMMARY>` format.
-- PR and commit titles should reflect the changes, be written in the past tense, and not exceed 100 characters. The PR title is used to generate the release notes.
-- A PR description MUST NOT be empty.
-- A PR is only assigned for review when it's **finished** and not WIP anymore, all commits must be **ready** for review (see below)
-- A PR contains atomic and well named commits:
-  - Each JIRA-related commit should use the following form:
+      Accepted prefixes: `chore`, `fix`, `feat`, `docs`, `revert`.
 
-    ```text
-    <JIRA-ISSUE-ID>: <SUMMARY>
+    - Examples of invalid commit messages:
+      
+      ```txt
+      ❌️ gps-1234: Add feature XY
+      ❌️ GPS-1234 Add feature XY
+      ❌️ CHORE: Bump lib X
+      ❌️ CHORE(deps): Bump lib X
+      ❌️ Chore: Bump lib X
+      ❌️ WIP: stuff
+      ❌️ update readme
+      ```
+- Message body:
+  - Commit messages are complementary:
+    In most cases, you can leave out details about how a change has been made.
+    Code is generally self-explanatory.
+    Use source comments if the code is so complex that it needs to be explained in prose.
+  - Focus on clarifying the following:
+    - Why you made the change.
+    - How things worked before the change (and what was wrong with that).
+    - How things work now, and why you decided to solve it the way you did.
+- Exceptions: While a PR is labelled as [WIP](#pr-work-in-progress) or [RFC](#pr-for-request-for-comment-rfc), commits are not subject to any restrictions.
 
-    Description of the issue being fixed by the commit. Eventually how the issue could be reproduced.
+## Pull Requests
 
-    Description of the solution to the issue that is being fixed.
-    ```
-
-  - if you have too many commits in your PR, **squash** them before assigning the PR for review
-- A PR addresses a well described and well documented issue
-- A PR describes the changes that are introduced and mentions possible side-effects for testing
-- A PR describes the necessary steps to undertake before merging (infrastructure, data, varnish, etc.)
-- A PR provides a test link - and if that's not possible describes how it can be tested
-- PR must be **peer-reviewed** (unless changes are trivial). This applies to everything under version control (code, scripts, config, SQL,...). Try to review quickly if your review is requested.
-- **EVERY Developer** is responsible for periodically checking his review requests (using email notification and/or the github [Pull Request page](https://github.com/pulls/review-requested)) and answering them ASAP, in order to not slow down development.
-- PR must be merged with merge commits. This keeps the original commit hashes, adds a dedicated merge-commit and makes it easier to figure out which commits have been merged in which branches (no `fast forward` merge).
-- **Avoid** changing commits after review (avoid _squash_, _split_ or _rewrite_), do new commit to apply the requested changes by the reviewer.
-- PR must be **up to date** before merge, do a `git rebase` before merging.
+- In general, all changes to the code base need to be peer-reviewed through a Pull Request (PR).
+- A PR is ready for review when the code in the branch is of production quality.
+  If you want to create a PR before that, label it as [WIP](#pr-work-in-progress) or [RFC](#pr-for-request-for-comment-rfc).
+- PR titles
+  - Follow the same guidelines as [commit messages](#git-commit-messages).
+  - PR titles are used to generate the release notes, so be mindful of that when your write them.
+- PR descriptions
+  - Summarize the changes made in the underlying branch.
+    As with git commit messages, focus more on context than on implementation details.
+  - Describe how to test the changes and possible side effects thereof.
+  - List TODO steps to carry out before merging, like applying changes to the infrastructure.
+- Review process
+  - You are expected to check review requests by your team mates on a regular basis, e.g., by checking [GitHub's review requests page](https://github.com/pulls/review-requested).
+  - Don't rewrite commit history after a review. Add the requested changes with separate, additional commits.
+- Merging
+  - Bring your branch up-to-date with the target branch with a `git rebase`.
 
     ```bash
     git fetch origin
-    git rebase origin/develop # or origin/main
-    git push --force origin PR_BRANCH
+    git rebase origin/target-branch
+    git push --force origin feat-gps-1234-add-feature-x
     ```
 
-- **Don't use** the `Update Branch` Github button, use git CLI instead (see above).
-  ![github-update-branch-button](./assets/images/github-update-branch-button.png)
-  Alternatively you can use the `Update with rebase` Github button ![github-update-branch-rebase-button.png](./assets/images/github-update-branch-rebase-button.png)
-- Work is considered done, if a PR is **merged** (not when it's created)
+    Alternatively, you may use the `Update with rebase` button in GitHub
+  
+    ![github-update-branch-rebase-button.png](./assets/images/github-update-branch-rebase-button.png)
+    
+  - Merge a PR with a merge commit, avoid fast-foward merges.
+    This keeps the original commit hashes, adds a dedicated merge commit and makes it easier to identify which changes were added.
+ 
 
 ### PR for Request For Comment (RFC)
 
@@ -410,3 +443,4 @@ Here below are the reference list for the flow:
 - [“Introduction to GitLab Flow” by GitLab](https://docs.gitlab.com/ee/topics/gitlab_flow.html)
 - [“GitFlow considered harmful” by Adam Ruka](http://endoflineblog.com/gitflow-considered-harmful)
 - [“OneFlow — a Git branching model and workflow” by Adam Ruka](http://endoflineblog.com/oneflow-a-git-branching-model-and-workflow)
+- [“How to Write a Git Commit Message“](https://cbea.ms/git-commit/)
